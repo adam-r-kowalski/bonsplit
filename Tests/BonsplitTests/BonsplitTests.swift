@@ -192,6 +192,20 @@ final class BonsplitTests: XCTestCase {
         XCTAssertEqual(controller.configuration.appearance.splitButtonTooltips, customTooltips)
     }
 
+    func testDefaultAppearanceShowsSingleTabBar() {
+        XCTAssertTrue(BonsplitConfiguration.Appearance().showSingleTabBar)
+    }
+
+    @MainActor
+    func testConfigurationAcceptsCustomSingleTabBarVisibility() {
+        let config = BonsplitConfiguration(
+            appearance: .init(showSingleTabBar: false)
+        )
+        let controller = BonsplitController(configuration: config)
+
+        XCTAssertFalse(controller.configuration.appearance.showSingleTabBar)
+    }
+
     func testChromeBackgroundHexOverrideParsesForPaneBackground() {
         let appearance = BonsplitConfiguration.Appearance(
             chromeColors: .init(backgroundHex: "#FDF6E3")

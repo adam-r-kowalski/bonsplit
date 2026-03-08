@@ -182,6 +182,7 @@ struct TabBarView: View {
         .frame(height: TabBarMetrics.barHeight)
         .coordinateSpace(name: "tabBar")
         .contentShape(Rectangle())
+        .accessibilityIdentifier("BonsplitTabBar")
         .background(tabBarBackground)
         .background(
             TabBarHostWindowReader { window in
